@@ -214,6 +214,7 @@
     document.addEventListener('keydown', onKey);
     setActive(key);
     focusInto(ov);
+    routeSync(key);
   }
   function closeApp() {
     if (!openKey) return;
@@ -225,8 +226,22 @@
     ov.addEventListener('transitionend', hide);
     clearActive();
     refocusOpener();
+    routeClear();
   }
   function onKey(e) { if (e.key === 'Escape') { e.preventDefault(); closeApp(); } }
+
+  /* ---- Deep link: /#resume opens the résumé app; closing clears it ---- */
+  function routeSync(key) {
+    if (key === 'resume') { if (location.hash !== '#resume') location.hash = 'resume'; }
+    else if (location.hash === '#resume') { history.replaceState(null, '', location.pathname + location.search); }
+  }
+  function routeClear() {
+    if (location.hash === '#resume') history.replaceState(null, '', location.pathname + location.search);
+  }
+  window.addEventListener('hashchange', function () {
+    if (location.hash === '#resume') { if (openKey !== 'resume') openApp('resume'); }
+    else if (openKey === 'resume') { closeApp(); }
+  });
 
   /* ---- Inspiration pin-board (separate overlay pattern) ---- */
   function hidePinboardInstant() {
@@ -1573,13 +1588,43 @@
     var rs = overlays.resume;
     if (!rs) return;
     var dl = rs.querySelector('.rs-dl');
-    if (!dl) return;
-    dl.addEventListener('click', function () {
-      document.body.classList.add('printing-resume');
-      window.print();
-    });
-    window.addEventListener('afterprint', function () {
-      document.body.classList.remove('printing-resume');
-    });
+    if (dl) {
+      dl.addEventListener('click', function () {
+        document.body.classList.add('printing-resume');
+        window.print();
+      });
+      window.addEventListener('afterprint', function () {
+        document.body.classList.remove('printing-resume');
+      });
+    }
+
+    /* Copy a direct, shareable link to the résumé (/#resume) */
+    var link = rs.querySelector('.rs-link');
+    var txt = link && link.querySelector('.rs-link-txt');
+    if (link && txt) {
+      var reset = null, base = txt.textContent;
+      link.addEventListener('click', function () {
+        var url = location.origin + location.pathname + '#resume';
+        var done = function (ok) {
+          txt.textContent = ok ? 'Link copied' : 'Copy failed';
+          link.classList.toggle('is-copied', ok);
+          clearTimeout(reset);
+          reset = setTimeout(function () { txt.textContent = base; link.classList.remove('is-copied'); }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(false); });
+        } else {
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            done(document.execCommand('copy')); document.body.removeChild(ta);
+          } catch (e) { done(false); }
+        }
+      });
+    }
   })();
+
+  /* Open directly when the page is loaded at /#resume */
+  if (location.hash === '#resume') openApp('resume');
 })();
