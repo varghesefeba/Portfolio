@@ -184,8 +184,23 @@ void main(){
       this.style.overflow = 'hidden';
       this.style.cursor = 'none';
 
+      // Static illustration floor — always present so the hero is NEVER black.
+      // The WebGL canvas sits on top and is revealed only once it has proven it
+      // can paint a real textured frame (see _checkPaint). If WebGL fails or
+      // renders blank — as it did on iOS Safari — this image stays on screen.
+      this.base = document.createElement('img');
+      this.base.src = SRC[0];
+      this.base.alt = '';
+      this.base.setAttribute('aria-hidden', 'true');
+      this.base.setAttribute('draggable', 'false');
+      Object.assign(this.base.style, {
+        position: 'absolute', inset: '0', width: '100%', height: '100%',
+        objectFit: 'cover', objectPosition: '50% 35%', userSelect: 'none', pointerEvents: 'none'
+      });
+      this.appendChild(this.base);
+
       this.canvas = document.createElement('canvas');
-      Object.assign(this.canvas.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', display: 'block' });
+      Object.assign(this.canvas.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', display: 'block', opacity: '0', transition: 'opacity 320ms ease' });
       this.appendChild(this.canvas);
 
       this.cue = document.createElement('div');
@@ -215,6 +230,7 @@ void main(){
       this.hovering = false;
       this.discovered = false;
       this.visible = true;
+      this._painted = false;   // becomes true once the canvas renders a verified non-black frame
       this.trail = new Float32Array(TRAIL * 3);
       this.trailAge = new Float32Array(TRAIL);
       this.trailIdx = 0;
@@ -300,10 +316,10 @@ void main(){
     _fallback() {
       if (this._fellBack) return;
       this._fellBack = true;
-      const img = document.createElement('img');
-      img.src = SRC[0];
-      Object.assign(img.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', objectFit: 'cover' });
-      this.appendChild(img);
+      // The static base image (added in connectedCallback) is already the floor;
+      // just make sure it is what's on screen when WebGL is unavailable.
+      if (this.base) this.base.style.opacity = '1';
+      if (this.canvas) this.canvas.style.opacity = '0';
       this.style.cursor = 'default';
     }
 
@@ -312,6 +328,7 @@ void main(){
       SRC.forEach((src, i) => {
         const img = new Image();
         const upload = () => {
+          if (!img.naturalWidth) return;   /* never upload a blank/undecoded bitmap — that's the black texture on iOS */
           try {
             gl.bindTexture(gl.TEXTURE_2D, this.texs[i]);
             gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
@@ -490,7 +507,35 @@ void main(){
       gl.uniform1f(u.uTime, now * 0.001);
       gl.uniform3fv(u['uTrail[0]'], this.trail);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+      // reveal the live hero only once it actually paints; stop probing after a
+      // generous window so a device that never paints doesn't stall every frame
+      if (!this._painted && (this._checkTries || 0) < 1800) { this._checkTries = (this._checkTries || 0) + 1; this._checkPaint(); }
     };
+
+    _checkPaint() {
+      // Confirm the canvas rendered the illustration (not a black/blank frame)
+      // before fading it in over the static base image. Reading the pixels back
+      // is the one check that holds on iOS Safari, which can't be tested from here:
+      // if the texture upload silently failed or the frame is black, we keep the image.
+      const gl = this.gl;
+      if (!gl || !this.W || !this.H) return;
+      const S = 24;
+      const bx = Math.max(0, Math.min(this.W - S, Math.floor(this.W * 0.5) - S / 2));
+      const by = Math.max(0, Math.min(this.H - S, Math.floor(this.H * 0.72) - S / 2));  // upper band (sky), y-up
+      const buf = new Uint8Array(S * S * 4);
+      try { gl.readPixels(bx, by, S, S, gl.RGBA, gl.UNSIGNED_BYTE, buf); }
+      catch (e) { return; }   /* read-back blocked → keep showing the static image */
+      let maxc = 0;
+      for (let i = 0; i < buf.length; i += 4) {
+        const m = Math.max(buf[i], buf[i + 1], buf[i + 2]);
+        if (m > maxc) maxc = m;
+      }
+      if (maxc > 64) {        /* real content (the dark placeholder is ~16) → hand off to the live hero */
+        this._painted = true;
+        this.canvas.style.opacity = '1';
+      }
+    }
   }
 
   if (!customElements.get('hero-webgl')) customElements.define('hero-webgl', HeroWebgl);

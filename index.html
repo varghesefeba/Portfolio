@@ -278,16 +278,16 @@
         </div>
       </div>
       <div class="fj-dock">
-        <span class="t sel" title="Move"><svg viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M3 2l0 10 2.6-2.5 1.7 3.4 1.7-.8-1.7-3.3 3.6 0z"/></svg></span>
-        <span class="t" title="Hand"><svg viewBox="0 0 16 16"><path d="M5 8V5a1 1 0 0 1 2 0M7 8V4a1 1 0 0 1 2 0M9 8V5a1 1 0 0 1 2 0v4a4 4 0 0 1-4 4H7l-2-3"/></svg></span>
+        <span class="t sel" data-tool="move" title="Move"><svg viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M3 2l0 10 2.6-2.5 1.7 3.4 1.7-.8-1.7-3.3 3.6 0z"/></svg></span>
+        <span class="t" data-tool="hand" title="Hand"><svg viewBox="0 0 16 16"><path d="M5 8V5a1 1 0 0 1 2 0M7 8V4a1 1 0 0 1 2 0M9 8V5a1 1 0 0 1 2 0v4a4 4 0 0 1-4 4H7l-2-3"/></svg></span>
         <span class="sep"></span>
-        <span class="t" title="Marker"><svg viewBox="0 0 16 16"><path d="M4 12l1-3 6-6 2 2-6 6z"/></svg></span>
-        <span class="t" title="Shape"><svg viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="1"/></svg></span>
-        <span class="t" title="Sticky"><svg viewBox="0 0 16 16"><path d="M3 3h10v7l-3 3H3z"/><path d="M13 10h-3v3"/></svg></span>
-        <span class="t" title="Text" style="font:700 15px/1 serif">T</span>
-        <span class="t" title="Comment"><svg viewBox="0 0 16 16"><path d="M3 4h10v7H8l-3 3v-3H3z"/></svg></span>
+        <span class="t" data-tool="pen" title="Marker (draw)"><svg viewBox="0 0 16 16"><path d="M4 12l1-3 6-6 2 2-6 6z"/></svg></span>
+        <span class="t" data-tool="shape" title="Shape"><svg viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="1"/></svg></span>
+        <span class="t" data-tool="sticky" title="Sticky note"><svg viewBox="0 0 16 16"><path d="M3 3h10v7l-3 3H3z"/><path d="M13 10h-3v3"/></svg></span>
+        <span class="t" data-tool="text" title="Text" style="font:700 15px/1 serif">T</span>
+        <span class="t" data-tool="comment" title="Comment"><svg viewBox="0 0 16 16"><path d="M3 4h10v7H8l-3 3v-3H3z"/></svg></span>
         <span class="sep"></span>
-        <span class="t" title="More" style="font-size:20px">+</span>
+        <span class="t" data-tool="more" title="More"  style="font-size:20px">+</span>
       </div>
       <div class="zoomctl"><button type="button" aria-label="Zoom out">−</button><span class="pct">74%</span><button type="button" aria-label="Zoom in">+</button></div>
       </div>
@@ -343,7 +343,7 @@
         </div>
       </div>
       <div class="ai-tabbar">
-        <span class="ai-doctab">Directory visual system.ai @ 60% (CMYK/Preview) <span class="x">×</span></span>
+        <div class="ai-tabs" role="tablist" aria-label="Open documents"></div>
         <span class="app-introline ai-introline">It’s all in the details 🎨</span>
       </div>
       <div class="ai-body">
@@ -366,9 +366,9 @@
           <div class="ai-ruler-h"></div>
           <div class="ai-mid">
             <div class="ai-ruler-v"></div>
-            <div class="ai-viewport canvas-viewport">
+            <div class="ai-viewport canvas-viewport" tabindex="0">
               <div class="app-hint">Drag to explore · scroll to zoom</div>
-              <div class="ai-canvas canvas-content">
+              <div class="ai-canvas canvas-content" data-doc="directory">
                 <div class="ab-piece" style="left:300px; top:360px;">
                   <div class="artboard" style="width:300px; height:420px;">
                     <span class="ab-name">District directory — the complete book</span>
@@ -393,19 +393,14 @@
               </div>
             </div>
           </div>
-          <div class="ai-statusbar"><span class="pct">60%</span><span>Selection Tool</span><span>CMYK / Preview</span></div>
+          <div class="ai-statusbar"><span class="pct">60%</span><span>Selection Tool</span><span class="ai-mode">CMYK / Preview</span></div>
         </div>
         <div class="ai-panels">
           <div class="ai-ptabs"><span class="ai-ptab">Properties</span><span class="ai-ptab active">Layers</span><span class="ai-ptab">Libraries</span></div>
-          <div class="ai-layers">
-            <div class="ai-layer"><span class="ai-eye"><svg viewBox="0 0 16 16"><path d="M1 8s2.5-4 7-4 7 4 7 4-2.5 4-7 4-7-4-7-4z"/><circle cx="8" cy="8" r="2"/></svg></span><span class="ai-sw" style="background:#2f6bd0"></span> Print</div>
-            <div class="ai-layer child"><span class="ai-eye"><svg viewBox="0 0 16 16"><path d="M1 8s2.5-4 7-4 7 4 7 4-2.5 4-7 4-7-4-7-4z"/><circle cx="8" cy="8" r="2"/></svg></span><span class="ai-sw" style="background:#0f8a7e"></span> Directory — complete book</div>
-            <div class="ai-layer child"><span class="ai-eye"><svg viewBox="0 0 16 16"><path d="M1 8s2.5-4 7-4 7 4 7 4-2.5 4-7 4-7-4-7-4z"/><circle cx="8" cy="8" r="2"/></svg></span><span class="ai-sw" style="background:#1e3a6b"></span> Cards and elements</div>
-            <div class="ai-layer child"><span class="ai-eye"><svg viewBox="0 0 16 16"><path d="M1 8s2.5-4 7-4 7 4 7 4-2.5 4-7 4-7-4-7-4z"/><circle cx="8" cy="8" r="2"/></svg></span><span class="ai-sw" style="background:#e8e0cf"></span> Static pages</div>
-            <div class="ai-layer"><span class="ai-eye"><svg viewBox="0 0 16 16"><path d="M1 8s2.5-4 7-4 7 4 7 4-2.5 4-7 4-7-4-7-4z"/><circle cx="8" cy="8" r="2"/></svg></span><span class="ai-sw" style="background:#777"></span> &lt;Images&gt;</div>
-            <div class="ai-layer"><span class="ai-eye"><svg viewBox="0 0 16 16"><path d="M1 8s2.5-4 7-4 7 4 7 4-2.5 4-7 4-7-4-7-4z"/><circle cx="8" cy="8" r="2"/></svg></span><span class="ai-sw" style="background:#999"></span> &lt;Type&gt;</div>
-            <div class="ai-layer"><span class="ai-eye"><svg viewBox="0 0 16 16"><path d="M1 8s2.5-4 7-4 7 4 7 4-2.5 4-7 4-7-4-7-4z"/><circle cx="8" cy="8" r="2"/></svg></span><span class="ai-sw" style="background:#555"></span> Background</div>
-          </div>
+          <div class="ai-ptitle">Artboards</div>
+          <div class="ai-artboards" role="list"></div>
+          <div class="ai-ptitle">Layers</div>
+          <div class="ai-layers"></div>
         </div>
       </div>
       <div class="zoomctl"><button type="button" aria-label="Zoom out">−</button><button type="button" aria-label="Zoom in">+</button></div>
@@ -572,50 +567,118 @@
         <div class="rs-paper">
           <article class="resume">
             <header class="rs-head">
-              <h1>Your Name</h1>
-              <p class="rs-role">UX Designer</p>
-              <p class="rs-contact">City, Country · <a href="mailto:you@email.com">you@email.com</a> · +00 00000 00000 · <a href="#">linkedin.com/in/you</a> · <a href="#">yourportfolio.com</a></p>
+              <h1>Feba Varghese</h1>
+              <p class="rs-role">UI/UX Designer</p>
+              <p class="rs-contact">Mumbai, India · <a href="mailto:varghesefeba5@gmail.com">varghesefeba5@gmail.com</a> · +91 79000 76608 · <a href="https://www.linkedin.com/in/feba-varghese-8b52102ab/" target="_blank" rel="noopener noreferrer">linkedin.com/in/feba-varghese-8b52102ab</a></p>
             </header>
             <section>
               <h2>Summary</h2>
-              <p>Placeholder summary — two or three lines on who you are, your focus (research, UX/UI, AI creations, illustration), and the value you bring. Replace with your own.</p>
+              <p>UI/UX Designer with a Master’s in UX Design and hands-on experience designing responsive websites, mobile apps and ERP portals. Skilled in user research, wireframing, prototyping and interaction design in Figma, taking work from problem discovery to developer handoff. Uses AI-assisted prototyping (Claude Code, React) to build and automate working products, not just mockups.</p>
             </section>
             <section>
               <h2>Experience</h2>
               <div class="rs-item">
-                <div class="rs-item-head"><h3>Senior UX Designer</h3><span class="rs-date">2023 — Present</span></div>
-                <p class="rs-org">Company Name · City</p>
+                <div class="rs-item-head"><h3>UI/UX Designer</h3><span class="rs-date">Aug 2025 — Present</span></div>
+                <p class="rs-org">Kaizen Infotech Solutions Pvt. Ltd. · Mumbai</p>
                 <ul>
-                  <li>Placeholder achievement — what you did and the measurable impact (metrics help both ATS and recruiters).</li>
-                  <li>Another bullet — the tools used, the scope, and the outcome.</li>
-                  <li>Another bullet — a result you are proud of.</li>
+                  <li>Redesigned the Kaizen Infotech company website, from wireframes to a responsive, developer-ready UI that strengthened the brand’s digital presence.</li>
+                  <li>Designed and automated a digital directory using React and Claude Code, automating print-ready PDF generation and reducing production time by approximately 65–85% and manpower requirements by 67%.</li>
+                  <li>Designed UI for the company’s product Kaizen Events, covering user flows, wireframes, high-fidelity screens and handoff.</li>
                 </ul>
               </div>
               <div class="rs-item">
-                <div class="rs-item-head"><h3>UX / UI Designer</h3><span class="rs-date">2021 — 2023</span></div>
-                <p class="rs-org">Company Name · City</p>
+                <div class="rs-item-head"><h3>UI/UX Design Intern</h3><span class="rs-date">Feb 2025 — Aug 2025</span></div>
+                <p class="rs-org">Digital WOM</p>
                 <ul>
-                  <li>Placeholder achievement.</li>
-                  <li>Placeholder achievement.</li>
+                  <li>Designed the portfolio for the company.</li>
+                  <li>Created the whole design system with design tokens, component libraries and brand guidelines.</li>
+                </ul>
+              </div>
+              <div class="rs-item">
+                <div class="rs-item-head"><h3>Website &amp; Sales Manager</h3><span class="rs-date">2018 — 2022</span></div>
+                <p class="rs-org">Ladhani Corporation</p>
+                <ul>
+                  <li>Managed the company website’s content and updates while handling sales.</li>
+                </ul>
+              </div>
+            </section>
+            <section>
+              <h2>Projects</h2>
+              <div class="rs-item">
+                <div class="rs-item-head"><h3>AudiGo — Audio Storytelling Platform</h3><span class="rs-date">Live Project</span></div>
+                <ul>
+                  <li>Designed a platform for creators, educators and storytellers to craft, edit and share audio-based stories.</li>
+                  <li>Mapped creator workflows and designed the recording, editing and publishing flows, from wireframes to a high-fidelity prototype in Figma.</li>
+                </ul>
+              </div>
+              <div class="rs-item">
+                <div class="rs-item-head"><h3>ERP Portal — Imagine XP (by CollegeDekho)</h3><span class="rs-date">Web App</span></div>
+                <ul>
+                  <li>Designed an ERP portal for Imagine XP, bringing submissions, reminders and deadlines into a clear information architecture.</li>
+                  <li>Built dashboards and data-heavy screens focused on fast task completion for students, staff and guest lecturers/examiners.</li>
+                </ul>
+              </div>
+              <div class="rs-item">
+                <div class="rs-item-head"><h3>FinScope — Personal Finance Learning App</h3><span class="rs-date">Mobile App</span></div>
+                <ul>
+                  <li>Designed an app that helps users explore financial habits, learn budgeting and understand personal finance from both adult and child perspectives.</li>
+                  <li>Created personas, journey maps and information architecture for two audiences and adapted content and UI tone for each.</li>
+                </ul>
+              </div>
+              <div class="rs-item">
+                <div class="rs-item-head"><h3>Thesis — Improving Learning in Creative Fields with Digital Experiences &amp; Emerging Tech</h3><span class="rs-date">Research</span></div>
+                <ul>
+                  <li>Researched how digital experiences and emerging technologies can improve learning in creative fields, especially for string-based music instruments.</li>
+                  <li>Followed the 4D path of the 6D Framework: Discover, Define, Dream, Design.</li>
+                </ul>
+              </div>
+              <p class="rs-org">Other projects: DateKraft (date and gift planning app); budget-friendly skincare app for students.</p>
+            </section>
+            <section>
+              <h2>Skills</h2>
+              <div class="rs-item">
+                <h3 class="rs-skill-cat">UX &amp; Design</h3>
+                <ul class="rs-skills">
+                  <li>User Research</li><li>Usability Testing</li><li>Personas</li><li>Journey Mapping</li><li>Information Architecture</li><li>User Flows</li><li>Wireframing</li><li>Prototyping</li><li>Interaction Design</li><li>UI Design</li><li>Responsive Design</li><li>Design Thinking</li>
+                </ul>
+              </div>
+              <div class="rs-item">
+                <h3 class="rs-skill-cat">Tools</h3>
+                <ul class="rs-skills">
+                  <li>Figma</li><li>FigJam</li><li>Adobe Illustrator</li><li>Adobe Photoshop</li><li>Framer</li><li>Wix</li>
+                </ul>
+              </div>
+              <div class="rs-item">
+                <h3 class="rs-skill-cat">AI &amp; Development</h3>
+                <ul class="rs-skills">
+                  <li>Claude Code</li><li>OpenAI Codex</li><li>Cursor</li><li>GitHub Copilot</li><li>Replit</li><li>AI-Assisted Prototyping</li><li>Prompt Engineering</li><li>Workflow Automation</li>
                 </ul>
               </div>
             </section>
             <section>
               <h2>Education</h2>
               <div class="rs-item">
-                <div class="rs-item-head"><h3>Degree — Field of study</h3><span class="rs-date">2017 — 2021</span></div>
-                <p class="rs-org">Institution · City</p>
+                <div class="rs-item-head"><h3>Master of Design (M.Des), UX Design</h3><span class="rs-date">2023 — 2025</span></div>
+                <p class="rs-org">Ajeenkya DY Patil University · Pune</p>
+              </div>
+              <div class="rs-item">
+                <div class="rs-item-head"><h3>Bachelor of Computer Applications (BCA)</h3><span class="rs-date">2018 — 2021</span></div>
+                <p class="rs-org">National College · Thane</p>
               </div>
             </section>
             <section>
-              <h2>Skills</h2>
-              <ul class="rs-skills">
-                <li>User research</li><li>Wireframing</li><li>Prototyping</li><li>Interaction design</li><li>Usability testing</li><li>Design systems</li><li>Information architecture</li><li>Visual design</li>
-              </ul>
-            </section>
-            <section>
-              <h2>Tools</h2>
-              <p>Figma · Adobe Illustrator · Photoshop · After Effects · Claude · Notion · Miro</p>
+              <h2>Certifications</h2>
+              <div class="rs-item">
+                <div class="rs-item-head"><h3>AI Accelerator Program</h3><span class="rs-date">6 months</span></div>
+                <p class="rs-org">Be10X</p>
+                <ul>
+                  <li>AI applications, prompt engineering, AI-assisted development and workflow automation.</li>
+                </ul>
+              </div>
+              <div class="rs-item">
+                <div class="rs-item-head"><h3>Soft Skills &amp; Personality Development</h3><span class="rs-date">2024</span></div>
+                <p class="rs-org">CRACK-ED · CollegeDekho</p>
+              </div>
             </section>
           </article>
         </div>
@@ -755,7 +818,17 @@
     </div>
   </nav>
 
+  <!-- rough.js (hand-drawn SVG strokes for the Visual Design annotation layer).
+       v4 ships ESM only, so it loads as a module and is exposed on window.rough;
+       the annotation layer is built lazily (on first open of that document), by
+       which time this has resolved. -->
+  <script type="module">
+    import rough from 'https://cdn.jsdelivr.net/npm/roughjs@4.6.6/+esm';
+    window.rough = rough;
+    window.dispatchEvent(new Event('rough-ready'));
+  </script>
   <script src="hero-webgl.js"></script>
+  <script src="visual-design-data.js"></script>
   <script src="work-apps.js"></script>
 </body>
 </html>
