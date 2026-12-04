@@ -21,28 +21,7 @@
 /* ==================================================================== */
 window.VISUAL_DOCS = [
 
-  /* 1 — the existing Directory visual system, migrated UNCHANGED. Its canvas
-     markup stays in index.html (prerendered:true), so it looks and behaves
-     exactly as before; only tab/panel metadata lives here. */
-  {
-    id: 'directory',
-    fileName: 'Directory visual system',
-    tagline: 'It’s all in the details 🎨',
-    colorMode: 'CMYK',
-    defaultZoom: 0.62,
-    /* the window's original opening frame (.canvas-content already uses
-       transform-origin:0 0), so the Directory opens exactly as it did before. */
-    defaultPan: { x: -120, y: -120 },
-    prerendered: true,
-    handDrawn: false,
-    artboards: [
-      { id: 'dir-book',   name: 'District directory — the complete book', x: 300,  y: 360, w: 300, h: 420 },
-      { id: 'dir-cards',  name: 'Cards and repeated elements',                 x: 720,  y: 360, w: 300, h: 420 },
-      { id: 'dir-static', name: 'Static pages and page composition',           x: 1140, y: 360, w: 300, h: 420 }
-    ]
-  },
-
-  /* 2 — AgentBandhu logo case study. RGB, hand-drawn annotation layer on.
+  /* 1 — AgentBandhu logo case study. RGB, hand-drawn annotation layer on.
      Eleven artboards flow left-to-right in rows of four, joined by hand-drawn
      flow arrows (plus an iteration loop AB-05 -> AB-04). Copy is first person;
      final marks are PNG (no SVG supplied); stage/concept notes are written here
@@ -318,6 +297,27 @@ window.VISUAL_DOCS = [
         ]
       }
 
+    ]
+  },
+
+  /* 2 — the existing Directory visual system, migrated UNCHANGED. Its canvas
+     markup stays in index.html (prerendered:true), so it looks and behaves
+     exactly as before; only tab/panel metadata lives here. */
+  {
+    id: 'directory',
+    fileName: 'Directory visual system',
+    tagline: 'It’s all in the details 🎨',
+    colorMode: 'CMYK',
+    defaultZoom: 0.62,
+    /* the window's original opening frame (.canvas-content already uses
+       transform-origin:0 0), so the Directory opens exactly as it did before. */
+    defaultPan: { x: -120, y: -120 },
+    prerendered: true,
+    handDrawn: false,
+    artboards: [
+      { id: 'dir-book',   name: 'District directory — the complete book', x: 300,  y: 360, w: 300, h: 420 },
+      { id: 'dir-cards',  name: 'Cards and repeated elements',                 x: 720,  y: 360, w: 300, h: 420 },
+      { id: 'dir-static', name: 'Static pages and page composition',           x: 1140, y: 360, w: 300, h: 420 }
     ]
   },
 
