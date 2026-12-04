@@ -28,10 +28,10 @@
       process: {
         intro: 'Having produced district directories manually, I knew how much of the work returned with every correction.',
         stages: [
-          { h: 'The problem I noticed', body: 'Manual district directories ran past 250 pages — some over 800 — and every correction brought the work back. Earlier projects took three people three to four months.', img: 'early directory pages — to add' },
-          { h: 'The direction I explored', body: 'Automate the repeated layout and production. The first useful step: generate a PDF from dynamic data while keeping it inside the design I had created.', img: 'old vs new workflow — to add' },
-          { h: 'Decisions I made', body: 'I designed the cards, static pages, dynamic layouts and the whole book, then made them reusable components so one change could apply across the system.', img: 'card → populated page — to add' },
-          { h: 'What I refined', body: 'I reviewed the export as a page, not just in the browser — fixed progress to report each sheet, and tuned long names, section colours and backgrounds.', img: 'export recording — to add' }
+          { h: 'The problem I noticed', body: 'Manual district directories ran past 250 pages — some over 800 — and every correction brought the work back. Earlier projects took three people three to four months.', img: { src: 'assets/directory/early-pages.png', alt: 'Early manually laid-out directory pages', cap: 'Early directory pages' } },
+          { h: 'The direction I explored', body: 'Automate the repeated layout and production. The first useful step: generate a PDF from dynamic data while keeping it inside the design I had created.', img: { src: 'assets/directory/old-way.png', alt: 'The old way — creating each page one by one', cap: 'The old way: each page built one by one' } },
+          { h: 'Decisions I made', body: 'I designed the cards, static pages, dynamic layouts and the whole book, then made them reusable components so one change could apply across the system.', img: { src: 'assets/directory/populated-page.png', alt: 'A reusable card component populated into a finished page', cap: 'Card → populated page' } },
+          { h: 'What I refined', body: 'I reviewed the export as a page, not just in the browser — fixed progress to report each sheet, and tuned long names, section colours and backgrounds.', img: { src: 'assets/directory/export-recording.png', alt: 'The PDF export in progress, reporting each rendered sheet', cap: 'Export, reviewed as a page' } }
         ]
       },
       caseStudy: {
@@ -44,10 +44,10 @@
         ],
         sections: [
           { h: 'Project overview, role and collaborators', body: 'For this directory project I designed the book and used Claude Code to help build a workflow that generates the digital directory from reusable layouts and dynamic data. I coordinated the design and digital production as a link between the client, stakeholders and our team. Backend developers handled the APIs and data, support helped with the dynamic content, and other contributors supplied and reviewed written material.' },
-          { h: 'What I built', body: 'I translated my designs into reusable components for member cards, club information, committees and leadership pages. Shared directory data populated the dynamic layouts, while static pages stayed part of the overall book. The workflow brings the pages into a combined PDF, with section-level exports too; framed B5 layouts and a section colour system connect the page types into one publication.', img: 'static and dynamic pages from the generated PDF — to add' },
+          { h: 'What I built', body: 'I translated my designs into reusable components for member cards, club information, committees and leadership pages. Shared directory data populated the dynamic layouts, while static pages stayed part of the overall book. The workflow brings the pages into a combined PDF, with section-level exports too; framed B5 layouts and a section colour system connect the page types into one publication.', img: { src: 'assets/directory/static-dynamic-pages.png', alt: 'Static and dynamic pages from the generated PDF', cap: 'Static and dynamic pages from the generated PDF' } },
           { h: 'How I used AI', body: 'I directed the development and automation through Claude Code, reviewing the output and refining how the designs worked with real content. The code was part of the process; my focus was the design, the real-content behaviour and the quality of the export.' },
-          { h: 'Implementation challenges and refinements', body: 'One export issue was the progress feedback — it advanced by document, which could leave the bar stationary during a long section, so it was changed to report each rendered sheet. The output also needed refinement for long names, section colours and page backgrounds.', img: 'PDF generation recording — to add (generated PDF, not a printed book)' },
-          { h: 'Outcome and current status', body: 'Used for one district so far; I handled design, development coordination, corrections and digital output in roughly two to three weeks once the complete data and content were ready. The digital directory has been delivered to the committee and can be shared with members on request. The automatically generated PDF is ready but has not yet been printed; previous manually produced directories were printed.' },
+          { h: 'Implementation challenges and refinements', body: 'One export issue was the progress feedback — it advanced by document, which could leave the bar stationary during a long section, so it was changed to report each rendered sheet. The output also needed refinement for long names, section colours and page backgrounds.', img: [{ src: 'assets/directory/pdf-gen-01.png', alt: 'PDF generation in progress — reporting each rendered sheet' }, { src: 'assets/directory/pdf-gen-02.png', alt: 'PDF generation continuing through a section' }] },
+          { h: 'Outcome and current status', body: 'Used for one district so far; I handled design, development coordination, corrections and digital output in roughly two to three weeks once the complete data and content were ready. The digital directory has been delivered to the committee and can be shared with members on request. The automatically generated PDF is ready but has not yet been printed; previous manually produced directories were printed.', img: [{ src: 'assets/directory/digital-home.png', alt: 'Home page of the delivered digital directory', cap: 'Digital directory — home' }, { src: 'assets/directory/digital-sections.png', alt: 'Sections view of the delivered digital directory', cap: 'Digital directory — sections' }] },
           { h: 'What I learned', body: 'Removing repeated work gave me more attention for the design and corrections that needed judgment. Next I want to refine the workflow further — automatic page fillers, a lighter export option, and accessibility improvements to the online experience.' }
         ]
       }
@@ -61,10 +61,10 @@
       process: {
         intro: 'I wanted a more coherent design while keeping familiar workflows understandable for the people using them.',
         stages: [
-          { h: 'The problem I noticed', body: 'The dashboard had drifted — inconsistent typography, spacing and components across roughly 40 admin screens — while people needed their familiar workflows to stay clear.', img: 'before screen — to add' },
+          { h: 'The problem I noticed', body: 'The dashboard had drifted — inconsistent typography, spacing and components across roughly 40 admin screens — while people needed their familiar workflows to stay clear.', img: { src: 'assets/kaizen-events/before-02-dashboard.jpg', alt: 'The dashboard before the redesign — inconsistent typography and spacing', cap: 'Dashboard, before' } },
           { h: 'The direction I explored', body: '“Give it a premium feel” was too vague and barely changed anything. I went back to examples and turned the impression I wanted into a specific design direction.', img: 'early AI result vs directed revision — to add' },
-          { h: 'Decisions I made', body: 'Shared colour tokens, typography and reusable components; a navy, gold and red palette with light and dark themes; a colour-coded form-builder field library tied to its settings panel.', img: 'design system swatches — to add' },
-          { h: 'What I refined', body: 'I iterated until it matched what I had in mind, and kept the redesign separate from feature work that is still in progress.', img: 'after screen — to add' }
+          { h: 'Decisions I made', body: 'Shared colour tokens, typography and reusable components; a navy, gold and red palette with light and dark themes; a colour-coded form-builder field library tied to its settings panel.', img: { src: 'assets/kaizen-events/design-system-swatches.jpg', alt: 'The design-system swatches — navy, gold and red palette with tokens', cap: 'Design-system swatches' } },
+          { h: 'What I refined', body: 'I iterated until it matched what I had in mind, and kept the redesign separate from feature work that is still in progress.', img: { src: 'assets/kaizen-events/after-02-dashboard.jpg', alt: 'The dashboard after the redesign — consistent type, spacing and components', cap: 'Dashboard, after' } }
         ]
       },
       caseStudy: {
@@ -76,9 +76,9 @@
         ],
         sections: [
           { h: 'Project overview, role and collaborators', body: 'I redesigned the Kaizen Events dashboard, using ChatGPT to explore ideas and Claude Code to help implement the frontend. I directed the frontend changes and reviewed their appearance; backend developers remained responsible for the APIs and underlying data. Internal team members who use the forms and financial sections daily reviewed those areas.' },
-          { h: 'What I built', body: 'A refreshed visual direction across the dashboard built on shared colour tokens, typography and reusable components — a navy, gold and red palette with light and dark themes. The form builder uses a colour-coded field library and a settings panel visually connected to the selected field.', img: 'before and after of the same screen — to add' },
+          { h: 'What I built', body: 'A refreshed visual direction across the dashboard built on shared colour tokens, typography and reusable components — a navy, gold and red palette with light and dark themes. The form builder uses a colour-coded field library and a settings panel visually connected to the selected field.', img: { cols: 2, items: [{ src: 'assets/kaizen-events/before-02-dashboard.jpg', alt: 'Dashboard before the redesign', cap: 'Dashboard · before' }, { src: 'assets/kaizen-events/after-02-dashboard.jpg', alt: 'Dashboard after the redesign', cap: 'Dashboard · after' }, { src: 'assets/kaizen-events/before-03-events-campaigns.jpg', alt: 'Events and campaigns list before', cap: 'Events & campaigns · before' }, { src: 'assets/kaizen-events/after-03-events-campaigns.jpg', alt: 'Events and campaigns list after', cap: 'Events & campaigns · after' }, { src: 'assets/kaizen-events/before-04-campaign-detail.jpg', alt: 'Campaign detail before', cap: 'Campaign detail · before' }, { src: 'assets/kaizen-events/after-04-campaign-detail.jpg', alt: 'Campaign detail after', cap: 'Campaign detail · after' }, { src: 'assets/kaizen-events/before-08-public-form.jpg', alt: 'Public registration form before', cap: 'Public form · before' }, { src: 'assets/kaizen-events/after-08-public-form.jpg', alt: 'Public registration form after', cap: 'Public form · after' }] } },
           { h: 'How I used AI', body: 'The project taught me that asking AI for a better-looking product is only a starting point. A vague instruction gave a vague interpretation; once I developed the idea and made my preferences explicit, the iterations became more useful. The improvement came from doing more of the design thinking before asking for implementation.' },
-          { h: 'Implementation challenges and refinements', body: 'Keeping familiar tasks understandable was a design consideration — changes needed reviewing alongside the tasks people complete, especially in the forms and financial sections. The wider update includes templates, layouts and additional field types still being developed, so I keep the redesign separate from that feature work.', img: 'form builder state — to add (incomplete feature work labelled)' },
+          { h: 'Implementation challenges and refinements', body: 'Keeping familiar tasks understandable was a design consideration — changes needed reviewing alongside the tasks people complete, especially in the forms and financial sections. The wider update includes templates, layouts and additional field types still being developed, so I keep the redesign separate from that feature work.', img: { cols: 2, items: [{ src: 'assets/kaizen-events/before-05-form-builder.jpg', alt: 'The form builder before the redesign', cap: 'Form builder · before' }, { src: 'assets/kaizen-events/after-05-form-builder-empty.jpg', alt: 'The redesigned form builder, empty state', cap: 'Form builder · after (empty)' }, { src: 'assets/kaizen-events/after-06-form-builder-fields.jpg', alt: 'The colour-coded field library in the form builder', cap: 'Field library' }, { src: 'assets/kaizen-events/after-07-form-builder-canvas.jpg', alt: 'A form being assembled on the builder canvas', cap: 'Builder canvas' }] } },
           { h: 'Outcome and current status', body: 'The redesign established a more consistent visual direction and a shared frontend foundation. The roughly one-week period covers the redesign; feedback changes and parts of the feature expansion continue in the next update. Requested changes from daily users are still pending — the review is part of ongoing improvement, not evidence every issue is resolved. I have not yet measured changes in task completion or support requests.' },
           { h: 'What I learned', body: 'I take more time now to work out the direction, collect examples and explain what I want to change. The project strengthened my interest in visual design — the small choices that change how an interface feels — and reminded me to connect those choices to the people using the product.' }
         ]
@@ -93,8 +93,8 @@
       process: {
         intro: 'I explored motion as smaller sequences before bringing a chosen one into the site.',
         stages: [
-          { h: 'The problem I noticed', body: 'The site needed to carry Kaizen’s story, and I wanted motion to be part of that — my first time getting polished animation flows through AI-assisted development.', img: 'hero reference — to add' },
-          { h: 'The direction I explored', body: 'I explored animations as standalone snippets first. One followed a card sequence I specified: stack, then spread, then move through a spotlight.', img: 'card-deck prototype — to add (prototype)' },
+          { h: 'The problem I noticed', body: 'The site needed to carry Kaizen’s story, and I wanted motion to be part of that — my first time getting polished animation flows through AI-assisted development.', img: { src: 'assets/kaizen/hero-reference.png', alt: 'Hero reference the Kaizen site took its direction from', cap: 'Hero reference' } },
+          { h: 'The direction I explored', body: 'I explored animations as standalone snippets first. One followed a card sequence I specified: stack, then spread, then move through a spotlight.', img: { src: 'assets/kaizen/card-deck-prototype.png', alt: 'Standalone card-deck animation prototype — cards stack, spread, then pass through a spotlight', cap: 'Card-deck prototype' } },
           { h: 'Decisions I made', body: 'A cube storyline right after the hero — scrambled, to solved, breaking apart, into a circular form, with content revealed through scroll. I directed it and used Claude to implement.', img: 'cube storyboard — to add' },
           { h: 'What I refined', body: 'I adjusted card positions and scroll smoothness, then tuned animation speed after senior feedback. The card-deck stayed a separate prototype.', img: 'before/after smoothness — to add' }
         ]
@@ -108,10 +108,10 @@
         ],
         sections: [
           { h: 'Project overview, role and collaborators', body: 'I designed and developed the Kaizen Infotech Solutions website, using Claude Code for development and Claude Chat to explore specific scroll-based animations. I owned the website design, animation direction and AI-assisted development; Vansh, the marketing head, provided the content; senior colleagues reviewed the work and their feedback contributed to refinements in animation speed.' },
-          { h: 'What I built', body: 'The company website implementation, with the cube storyline integrated into the homepage after the hero, plus standalone animation explorations that show how I developed the motion direction.', img: 'hero followed by the integrated cube storyline — to add' },
+          { h: 'What I built', body: 'The company website implementation, with the cube storyline integrated into the homepage after the hero, plus standalone animation explorations that show how I developed the motion direction.', img: { src: 'assets/kaizen/cube-storyline.png', alt: 'Homepage hero followed by the integrated scroll-driven cube storyline', cap: 'Hero followed by the integrated cube storyline' } },
           { h: 'How I used AI', body: 'Claude Code supported development while Claude Chat helped with specific animation explorations. I defined what I wanted to see, reviewed the generated output and directed changes to the design and movement. My focus was the idea, the relationship between movement and content, and whether the result matched the experience I wanted.' },
-          { h: 'Implementation challenges and refinements', body: 'An animation can be interesting on its own, but integrating it brings another set of decisions — the movement needs to sit alongside content and the pace needs to give that content room. Working in smaller pieces let me develop a flow, refine it, then bring it into the wider experience instead of solving everything in one instruction.', img: 'standalone card-deck exploration — to add (prototype)' },
-          { h: 'Outcome and current status', body: 'The website is awaiting launch; I worked on it intermittently from February to October 2026, ongoing as of 13 October. The outcome I can show is the working implementation and the process behind it — visitor engagement and business results will need to be evaluated after release.' },
+          { h: 'Implementation challenges and refinements', body: 'An animation can be interesting on its own, but integrating it brings another set of decisions — the movement needs to sit alongside content and the pace needs to give that content room. Working in smaller pieces let me develop a flow, refine it, then bring it into the wider experience instead of solving everything in one instruction.', img: { src: 'assets/kaizen/card-deck-standalone.png', alt: 'Standalone card-deck animation exploration, kept separate from the site', cap: 'Standalone card-deck exploration' } },
+          { h: 'Outcome and current status', body: 'The website is awaiting launch; I worked on it intermittently from February to October 2026, ongoing as of 13 October. The outcome I can show is the working implementation and the process behind it — visitor engagement and business results will need to be evaluated after release.', img: [{ src: 'assets/kaizen/site-hero.png', alt: 'Kaizen Infotech Solutions website — home page hero', cap: 'Home' }, { src: 'assets/kaizen/site-work.png', alt: 'Kaizen Infotech Solutions website — Our Work page', cap: 'Our Work' }, { src: 'assets/kaizen/site-blog.png', alt: 'Kaizen Infotech Solutions website — Blog page', cap: 'Blog' }] },
           { h: 'What I learned', body: 'Going straight to AI before developing an idea often left me asking for a result I could not clearly describe. Understanding the direction first let me give more precise instructions and make better use of the output. The project gave me a process to carry forward: work out the idea, explain it precisely, review the result, and refine it with feedback.' }
         ]
       }
@@ -121,8 +121,27 @@
   PROJECTS.forEach(function (p) { BY_ID[p.id] = p; });
 
   /* ---- small render helpers ---- */
-  function imgPH(label) {
-    return '<div class="img-ph"><span class="img-ph-ic">⌗</span><span>' + label + '</span></div>';
+  function imgFig(o) {
+    return '<figure class="cs-shot">' +
+      '<img loading="lazy" src="' + o.src + '" alt="' + (o.alt || '') + '">' +
+      (o.cap ? '<figcaption>' + o.cap + '</figcaption>' : '') +
+    '</figure>';
+  }
+  /* A stage/section image:
+       string                 → dashed placeholder
+       {src,alt,cap}          → one real screenshot
+       [ ... ]                → screenshots in an auto-fit grid
+       {cols:2, items:[ ... ]}→ screenshots in a fixed 2-up grid (before/after) */
+  function imgPH(v) {
+    if (!v) return '';
+    if (typeof v === 'string') {
+      return '<div class="img-ph"><span class="img-ph-ic">⌗</span><span>' + v + '</span></div>';
+    }
+    var items, cls = 'cs-shots';
+    if (Array.isArray(v)) { items = v; if (v.length > 1) cls += ' cs-shots-multi'; }
+    else if (v.items) { items = v.items; cls += v.cols === 2 ? ' cs-shots-2' : (v.items.length > 1 ? ' cs-shots-multi' : ''); }
+    else { items = [v]; }
+    return '<div class="' + cls + '">' + items.map(imgFig).join('') + '</div>';
   }
   function previewHTML(kind) {
     if (kind === 'dashboard') return '<span class="pv pv-dash" style="--a:#3b6bd6;--b:#c9a227">' +
